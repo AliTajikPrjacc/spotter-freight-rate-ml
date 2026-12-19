@@ -1,0 +1,23 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax-check Python sources
+        run: python -m compileall -q .
+      - name: Validate notebooks are valid JSON
+        run: |
+          python - <<'EOF'
+          import glob, json, sys
+          bad=[]
+          for f in glob.glob('**/*.ipynb', recursive=True):
+              try: json.load(open(f))
+              except Exception as e: bad.append((f,str(e)))
+          print('notebooks checked, invalid:', bad)
+          sys.exit(1 if bad else 0)
+          EOF
