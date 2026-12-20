@@ -58,6 +58,12 @@ Run commands from the project root. On Windows PowerShell:
 
 The final-prediction script writes `validation_predictions.csv` in template ID order and fills `predicted_rate` in `december-chart-inputs.csv`. The scorer validates both and creates `scorer_results/candidate_december.png`.
 
+## Limitations
+
+- Model tuned/selected on one October holdout, so headline metric may be optimistic
+- Tree model can’t extrapolate time trend into Nov–Dec; October showed underprediction drift
+- Clean-October metrics exclude RPM outliers; all-row metrics reported alongside.
+
 ## Files
 
 - `eda.py` — exploratory summaries, outliers, correlations, lane/weight checks, and train-validation comparison.
@@ -65,7 +71,7 @@ The final-prediction script writes `validation_predictions.csv` in template ID o
 - `model_comparison.py` — chronological holdout comparison, feature ablations, small HGB tuning sweep, error analysis, and December coordinate-mapping check.
 - `generate_final_predictions.py` — retrains the selected HGB model on cleaned January–October data and generates validation and December predictions.
 - `score.py` — validates output formats and values, then generates the December chart.
-    score.py was provided by Spotter as the official scorer and was not written by me.
+    Score.py was provided by Spotter as the official scorer and was not written by me.
 - `requirements.txt` — Python package dependencies.
 
 ---
