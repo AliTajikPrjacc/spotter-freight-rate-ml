@@ -64,6 +64,7 @@ The final-prediction script writes `validation_predictions.csv` in template ID o
 - `model_comparison.py` — chronological holdout comparison, feature ablations, small HGB tuning sweep, error analysis, and December coordinate-mapping check.
 - `generate_final_predictions.py` — retrains the selected HGB model on cleaned January–October data and generates validation and December predictions.
 - `score.py` — validates output formats and values, then generates the December chart.
+    score.py was provided by Spotter as the official scorer and was not written by me.
 - `requirements.txt` — Python package dependencies.
 
 ---
