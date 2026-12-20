@@ -50,6 +50,7 @@ Run commands from the project root. On Windows PowerShell:
 
    ```powershell
    python eda.py
+   python baseline.py
    python model_comparison.py
    python generate_final_predictions.py
    python score.py --predictions validation_predictions.csv --december-predictions december-chart-inputs.csv
