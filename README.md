@@ -60,8 +60,8 @@ The final-prediction script writes `validation_predictions.csv` in template ID o
 
 ## Limitations
 
-- Model tuned/selected on one October holdout, so headline metric may be optimistic
-- Tree model can’t extrapolate time trend into Nov–Dec; October showed underprediction drift
+- Model tuned/selected on one October holdout, so headline metric may be optimistic.
+- Tree model can’t extrapolate time trend into Nov–Dec; October showed underprediction drift.
 - Clean-October metrics exclude RPM outliers; all-row metrics reported alongside.
 
 ## Files
